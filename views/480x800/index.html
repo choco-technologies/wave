@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wave</title>
+<style>
+@font-face { font-family:Inter; font-weight:400; src:url('../assets/fonts/Inter-400.ttf') format('truetype'); }
+@font-face { font-family:Inter; font-weight:700; src:url('../assets/fonts/Inter-700.ttf') format('truetype'); }
+@font-face { font-family:Phosphor; font-weight:400; src:url('../assets/fonts/Phosphor-Bold.ttf') format('truetype'); }
+* { box-sizing:border-box; margin:0; padding:0; }
+body, #wave { width:480px; height:700px; overflow:hidden; background:#101923; color:#f2f7fb; font-family:Inter,sans-serif; }
+#wave { position:relative; }
+button { position:absolute; border:0; border-radius:14px; color:#f2f7fb; background:#1b2b39; font:700 16px Inter,sans-serif; overflow:hidden; }
+button:active { background:#294c55; }
+.accent { background:#81efd2; color:#102b2a; }
+.accent:active { background:#a3f6e1; }
+.hidden { transform:translateX(-480px); pointer-events:none; }
+.pane { position:absolute; left:0; top:0; width:480px; height:635px; overflow:hidden; }
+.pane.off { transform:translateX(-480px); pointer-events:none; }
+.symbol { display:block; font-family:Phosphor; font-weight:400; font-size:20px; line-height:26px; }
+.gone { opacity:0; }
+.brand-icon { position:absolute; left:22px; top:13px; width:33px; height:33px; line-height:33px; text-align:center;
+              color:#81efd2; background:#1a3c43; border-radius:10px; }
+#brand { position:absolute; left:64px; top:14px; color:#f2f7fb; font-size:24px; font-weight:700; }
+#account { z-index:4; left:308px; top:11px; width:150px; height:40px; }
+#account .symbol { position:absolute; left:11px; top:7px; color:#81efd2; }
+#account span.label { position:absolute; left:39px; top:9px; }
+.title { position:absolute; left:22px; top:60px; font-size:28px; font-weight:700; }
+#search { left:22px; top:110px; width:436px; height:48px; text-align:left; border:1px solid #2b3d4c; }
+#search .symbol, .field .symbol { position:absolute; left:15px; top:10px; color:#81efd2; }
+#search-text { position:absolute; left:47px; top:13px; width:370px; overflow:hidden; white-space:nowrap; }
+#search.focused, .field.focused { border:2px solid #81efd2; }
+#list { position:absolute; left:22px; top:198px; width:436px; height:381px; overflow:hidden; }
+.row { left:0; width:436px; height:59px; background:#172531; border:1px solid #253746; text-align:left; }
+.tile { position:absolute; left:7px; top:6px; width:45px; height:45px; line-height:45px; border-radius:12px;
+        background:#21454b; color:#92f1d8; text-align:center; }
+.alt .tile { background:#33375b; color:#c7c7ff; }
+.warm .tile { background:#413a39; color:#ebb99e; }
+.row-arrow { position:absolute; left:403px; top:16px; color:#8097a8; }
+.track { position:absolute; left:63px; top:7px; width:330px; height:22px; overflow:hidden; white-space:nowrap; font-size:17px; }
+.artist { position:absolute; left:63px; top:31px; width:330px; height:17px; overflow:hidden; white-space:nowrap; font-size:13px; color:#a4b9c9; }
+#previous, #next { top:589px; width:122px; height:37px; }
+#previous { left:22px; } #next { left:336px; }
+#previous .symbol, #next .symbol { position:absolute; top:5px; color:#81efd2; }
+#previous .symbol { left:12px; } #next .symbol { left:90px; }
+#previous .label, #next .label { position:absolute; top:8px; }
+#previous .label { left:34px; } #next .label { left:34px; }
+#status, #account-state, #player-state { position:absolute; left:22px; top:170px; width:436px; height:23px;
+                                      overflow:hidden; white-space:nowrap; font-size:14px; color:#a4b9c9; }
+#bottom { position:absolute; left:0; top:635px; width:480px; height:65px; background:#172631; }
+#library, #player { top:10px; height:43px; width:208px; }
+#library { left:22px; } #player { left:250px; }
+#bottom .symbol { position:absolute; left:33px; top:8px; }
+#bottom .label { position:absolute; left:66px; top:11px; }
+#cover { position:absolute; left:68px; top:130px; width:344px; height:315px; border-radius:24px;
+         border:1px solid #3c6170; background:linear-gradient(140deg,#225963,#202b47); }
+.disc { position:absolute; left:66px; top:51px; width:210px; height:210px; border-radius:105px;
+        border:2px solid #77bebc; background:#142935; }
+.groove { position:absolute; left:87px; top:72px; width:168px; height:168px; border:1px solid #466a76; border-radius:84px; }
+.disc-label { position:absolute; left:126px; top:111px; width:90px; height:90px; border-radius:45px;
+              background:#81efd2; color:#152e32; font-size:40px; line-height:90px; text-align:center; }
+#now-title, #now-artist { position:absolute; left:22px; width:436px; overflow:hidden; white-space:nowrap; }
+#now-title { top:460px; font-size:24px; font-weight:700; }
+#now-artist { top:492px; font-size:14px; color:#a4b9c9; }
+#player-state { top:612px; }
+#output { left:332px; top:82px; width:126px; height:36px; }
+#output .symbol { position:absolute; left:14px; top:5px; color:#81efd2; }
+#output .label { position:absolute; left:43px; top:8px; }
+#play, #back-track, #next-track { top:544px; height:52px; }
+#play { left:159px; width:162px; }
+#back-track { left:22px; width:126px; }
+#next-track { left:332px; width:126px; }
+#play .symbol, #back-track .symbol, #next-track .symbol { position:absolute; top:13px; }
+#play .symbol { left:36px; }
+#play-label { position:absolute; left:67px; top:15px; }
+#back-track .symbol, #next-track .symbol { left:52px; color:#81efd2; }
+.field { width:436px; left:22px; height:48px; text-align:left; border:1px solid #2b3d4c; }
+#server { top:110px; } #user { top:170px; } #password { top:230px; }
+.field-text { position:absolute; left:47px; top:13px; width:370px; overflow:hidden; white-space:nowrap; }
+#sign-in { left:22px; top:292px; width:436px; height:44px; }
+#sign-in .symbol { position:absolute; left:157px; top:8px; }
+#sign-label { position:absolute; left:189px; top:12px; }
+#account-state { top:353px; }
+#forget-password { left:22px; top:414px; width:260px; height:40px; color:#f0b8ae; }
+#forget-password .symbol { position:absolute; left:13px; top:7px; }
+#forget-password .label { position:absolute; left:41px; top:9px; }
+</style>
+</head>
+<body>
+<div id="wave">
+  <span class="symbol brand-icon" aria-hidden="true">&#xe802;</span>
+  <span id="brand">Wave</span>
+  <button id="account"><span class="symbol" aria-hidden="true">&#xe4c4;</span><span class="label">Connection</span></button>
+  <div id="library-view" class="pane">
+    <div class="title">Library</div>
+    <button id="search"><span class="symbol" aria-hidden="true">&#xe30c;</span><span id="search-text">Search tracks or artists</span></button>
+    <div id="status">Connect to a Wave server</div>
+    <div id="list">
+      <button id="row-0" class="row hidden" style="top:0px">
+        <span class="symbol tile" aria-hidden="true">&#xe342;</span><span class="track" id="track-0">Track</span>
+        <span class="artist" id="artist-0">Artist</span><span class="symbol row-arrow" aria-hidden="true">&#xe13a;</span>
+      </button>
+      <button id="row-1" class="row alt hidden" style="top:64px">
+        <span class="symbol tile" aria-hidden="true">&#xe342;</span><span class="track" id="track-1">Track</span>
+        <span class="artist" id="artist-1">Artist</span><span class="symbol row-arrow" aria-hidden="true">&#xe13a;</span>
+      </button>
+      <button id="row-2" class="row warm hidden" style="top:128px">
+        <span class="symbol tile" aria-hidden="true">&#xe342;</span><span class="track" id="track-2">Track</span>
+        <span class="artist" id="artist-2">Artist</span><span class="symbol row-arrow" aria-hidden="true">&#xe13a;</span>
+      </button>
+      <button id="row-3" class="row hidden" style="top:192px">
+        <span class="symbol tile" aria-hidden="true">&#xe342;</span><span class="track" id="track-3">Track</span>
+        <span class="artist" id="artist-3">Artist</span><span class="symbol row-arrow" aria-hidden="true">&#xe13a;</span>
+      </button>
+      <button id="row-4" class="row alt hidden" style="top:256px">
+        <span class="symbol tile" aria-hidden="true">&#xe342;</span><span class="track" id="track-4">Track</span>
+        <span class="artist" id="artist-4">Artist</span><span class="symbol row-arrow" aria-hidden="true">&#xe13a;</span>
+      </button>
+      <button id="row-5" class="row warm hidden" style="top:320px">
+        <span class="symbol tile" aria-hidden="true">&#xe342;</span><span class="track" id="track-5">Track</span>
+        <span class="artist" id="artist-5">Artist</span><span class="symbol row-arrow" aria-hidden="true">&#xe13a;</span>
+      </button>
+    </div>
+    <button id="previous" class="hidden"><span class="symbol" aria-hidden="true">&#xe138;</span><span class="label">Previous</span></button>
+    <button id="next" class="hidden"><span class="label">Next</span><span class="symbol" aria-hidden="true">&#xe13a;</span></button>
+  </div>
+  <div id="player-view" class="pane off">
+    <div class="title">Now playing</div>
+    <button id="output"><span class="symbol" aria-hidden="true">&#xe44a;</span><span class="label">Output</span></button>
+    <div id="cover"><div class="disc"></div><div class="groove"></div><span class="symbol disc-label" aria-hidden="true">&#xe802;</span></div>
+    <div id="now-title">Select a track</div>
+    <div id="now-artist">—</div>
+    <button id="back-track" aria-label="Previous track"><span class="symbol" aria-hidden="true">&#xe5a4;</span></button>
+    <button id="play" class="accent"><span id="play-icon" class="symbol" aria-hidden="true">&#xe3d0;</span><span id="pause-icon" class="symbol gone" aria-hidden="true">&#xe39e;</span><span id="play-label">Play</span></button>
+    <button id="next-track" aria-label="Next track"><span class="symbol" aria-hidden="true">&#xe5a6;</span></button>
+    <div id="player-state">Choose a Wave output</div>
+  </div>
+  <div id="account-view" class="pane off">
+    <div class="title">Connection</div>
+    <button id="server" class="field"><span class="symbol" aria-hidden="true">&#xe288;</span><span class="field-text" id="server-text">Server address</span></button>
+    <button id="user" class="field"><span class="symbol" aria-hidden="true">&#xe4c2;</span><span class="field-text" id="user-text">Username</span></button>
+    <button id="password" class="field"><span class="symbol" aria-hidden="true">&#xe2fe;</span><span class="field-text" id="password-text">Password</span></button>
+    <button id="sign-in" class="accent"><span class="symbol" aria-hidden="true">&#xe428;</span><span id="sign-label">Sign in</span></button>
+    <div id="account-state">Sign in to your Wave server</div>
+    <button id="forget-password" class="hidden"><span class="symbol" aria-hidden="true">&#xe4a8;</span><span class="label">Forget saved password</span></button>
+  </div>
+  <nav id="bottom">
+    <button id="library" class="accent"><span class="symbol" aria-hidden="true">&#xecac;</span><span class="label">Library</span></button>
+    <button id="player"><span class="symbol" aria-hidden="true">&#xe2a6;</span><span class="label">Now playing</span></button>
+  </nav>
+</div>
+<script src="../dmod.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const CHARS = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]_abcdefghijklmnopqrstuvwxyz{|}~–·…♪ĄĆĘŁŃÓŚŹŻąćęłńóśźż';
+
+dmod.prop('page',0);
+dmod.onchange('page',()=>{
+    const page=dmod.get('page');
+    $('library-view').classList.add('off');
+    $('player-view').classList.add('off');
+    $('account-view').classList.add('off');
+    if(page===0)$('library-view').classList.remove('off');
+    if(page===1)$('player-view').classList.remove('off');
+    if(page===2)$('account-view').classList.remove('off');
+    if(page===0)$('library').classList.add('accent');
+    else $('library').classList.remove('accent');
+    if(page===1)$('player').classList.add('accent');
+    else $('player').classList.remove('accent');
+});
+dmod.prop('compact',0);
+dmod.onchange('compact',()=>{
+    if(dmod.get('compact')>0)$('bottom').classList.add('hidden');
+    else $('bottom').classList.remove('hidden');
+});
+dmod.prop('focus',0);
+dmod.onchange('focus',()=>{
+    if(dmod.get('focus')===1)$('search').classList.add('focused');
+    else $('search').classList.remove('focused');
+    if(dmod.get('focus')===2)$('server').classList.add('focused');
+    else $('server').classList.remove('focused');
+    if(dmod.get('focus')===3)$('user').classList.add('focused');
+    else $('user').classList.remove('focused');
+    if(dmod.get('focus')===4)$('password').classList.add('focused');
+    else $('password').classList.remove('focused');
+});
+dmod.prop('pagination',0);
+dmod.onchange('pagination',()=>{
+    const pages=dmod.get('pagination');
+    if(pages===1 || pages===3)$('previous').classList.remove('hidden');
+    else $('previous').classList.add('hidden');
+    if(pages>=2)$('next').classList.remove('hidden');
+    else $('next').classList.add('hidden');
+});
+dmod.prop('row.0.visible',0);
+dmod.onchange('row.0.visible',()=>{
+    if(dmod.get('row.0.visible')>0)$('row-0').classList.remove('hidden');
+    else $('row-0').classList.add('hidden');
+});
+dmod.prop('row.1.visible',0);
+dmod.onchange('row.1.visible',()=>{
+    if(dmod.get('row.1.visible')>0)$('row-1').classList.remove('hidden');
+    else $('row-1').classList.add('hidden');
+});
+dmod.prop('row.2.visible',0);
+dmod.onchange('row.2.visible',()=>{
+    if(dmod.get('row.2.visible')>0)$('row-2').classList.remove('hidden');
+    else $('row-2').classList.add('hidden');
+});
+dmod.prop('row.3.visible',0);
+dmod.onchange('row.3.visible',()=>{
+    if(dmod.get('row.3.visible')>0)$('row-3').classList.remove('hidden');
+    else $('row-3').classList.add('hidden');
+});
+dmod.prop('row.4.visible',0);
+dmod.onchange('row.4.visible',()=>{
+    if(dmod.get('row.4.visible')>0)$('row-4').classList.remove('hidden');
+    else $('row-4').classList.add('hidden');
+});
+dmod.prop('row.5.visible',0);
+dmod.onchange('row.5.visible',()=>{
+    if(dmod.get('row.5.visible')>0)$('row-5').classList.remove('hidden');
+    else $('row-5').classList.add('hidden');
+});
+dmod.prop('query','Search tracks or artists');
+dmod.onchange('query',()=>{$('search-text').innerText=dmod.get('query');});
+dmod.prop('status','Connect to a Wave server');
+dmod.onchange('status',()=>{$('status').innerText=dmod.get('status');});
+dmod.prop('account.status','Sign in to your Wave server');
+dmod.onchange('account.status',()=>{$('account-state').innerText=dmod.get('account.status');});
+dmod.prop('player.status','Choose a Wave output');
+dmod.onchange('player.status',()=>{$('player-state').innerText=dmod.get('player.status');});
+dmod.prop('server','Server address');
+dmod.onchange('server',()=>{$('server-text').innerText=dmod.get('server');});
+dmod.prop('user','Username');
+dmod.onchange('user',()=>{$('user-text').innerText=dmod.get('user');});
+dmod.prop('password','Password');
+dmod.onchange('password',()=>{$('password-text').innerText=dmod.get('password');});
+dmod.prop('now.title','Select a track');
+dmod.onchange('now.title',()=>{$('now-title').innerText=dmod.get('now.title');});
+dmod.prop('now.artist','—');
+dmod.onchange('now.artist',()=>{$('now-artist').innerText=dmod.get('now.artist');});
+dmod.prop('sign.label','Sign in');
+dmod.onchange('sign.label',()=>{$('sign-label').innerText=dmod.get('sign.label');});
+dmod.prop('account.saved',0);
+dmod.onchange('account.saved',()=>{
+    if(dmod.get('account.saved'))$('forget-password').classList.remove('hidden');
+    else $('forget-password').classList.add('hidden');
+});
+dmod.prop('play.active',0);
+dmod.onchange('play.active',()=>{
+    if(dmod.get('play.active')){
+        $('play-icon').classList.add('gone');
+        $('pause-icon').classList.remove('gone');
+    }else{
+        $('play-icon').classList.remove('gone');
+        $('pause-icon').classList.add('gone');
+    }
+});
+dmod.prop('play.label','Play');
+dmod.onchange('play.label',()=>{$('play-label').innerText=dmod.get('play.label');});
+dmod.prop('row.0.title','Track');
+dmod.onchange('row.0.title',()=>{$('track-0').innerText=dmod.get('row.0.title');});
+dmod.prop('row.0.artist','Artist');
+dmod.onchange('row.0.artist',()=>{$('artist-0').innerText=dmod.get('row.0.artist');});
+dmod.prop('row.1.title','Track');
+dmod.onchange('row.1.title',()=>{$('track-1').innerText=dmod.get('row.1.title');});
+dmod.prop('row.1.artist','Artist');
+dmod.onchange('row.1.artist',()=>{$('artist-1').innerText=dmod.get('row.1.artist');});
+dmod.prop('row.2.title','Track');
+dmod.onchange('row.2.title',()=>{$('track-2').innerText=dmod.get('row.2.title');});
+dmod.prop('row.2.artist','Artist');
+dmod.onchange('row.2.artist',()=>{$('artist-2').innerText=dmod.get('row.2.artist');});
+dmod.prop('row.3.title','Track');
+dmod.onchange('row.3.title',()=>{$('track-3').innerText=dmod.get('row.3.title');});
+dmod.prop('row.3.artist','Artist');
+dmod.onchange('row.3.artist',()=>{$('artist-3').innerText=dmod.get('row.3.artist');});
+dmod.prop('row.4.title','Track');
+dmod.onchange('row.4.title',()=>{$('track-4').innerText=dmod.get('row.4.title');});
+dmod.prop('row.4.artist','Artist');
+dmod.onchange('row.4.artist',()=>{$('artist-4').innerText=dmod.get('row.4.artist');});
+dmod.prop('row.5.title','Track');
+dmod.onchange('row.5.title',()=>{$('track-5').innerText=dmod.get('row.5.title');});
+dmod.prop('row.5.artist','Artist');
+dmod.onchange('row.5.artist',()=>{$('artist-5').innerText=dmod.get('row.5.artist');});
+$('library').onclick=()=>dmod.emit('page',0);
+$('player').onclick=()=>dmod.emit('page',1);
+$('account').onclick=()=>dmod.emit('page',2);
+$('search').onclick=()=>dmod.emit('edit',1);
+$('server').onclick=()=>dmod.emit('edit',2);
+$('user').onclick=()=>dmod.emit('edit',3);
+$('password').onclick=()=>dmod.emit('edit',4);
+$('previous').onclick=()=>dmod.emit('browse',-1);
+$('next').onclick=()=>dmod.emit('browse',1);
+$('sign-in').onclick=()=>dmod.emit('sign',1);
+$('forget-password').onclick=()=>dmod.emit('forget',1);
+$('play').onclick=()=>dmod.emit('play',0);
+$('back-track').onclick=()=>dmod.emit('play',-1);
+$('next-track').onclick=()=>dmod.emit('play',1);
+$('output').onclick=()=>dmod.emit('output',0);
+$('row-0').onclick=()=>dmod.emit('track',0);
+$('row-1').onclick=()=>dmod.emit('track',1);
+$('row-2').onclick=()=>dmod.emit('track',2);
+$('row-3').onclick=()=>dmod.emit('track',3);
+$('row-4').onclick=()=>dmod.emit('track',4);
+$('row-5').onclick=()=>dmod.emit('track',5);
+</script>
+</body>
+</html>
