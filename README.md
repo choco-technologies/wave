@@ -1,5 +1,7 @@
 # Wave for dmodOS
 
+[![CI](https://github.com/choco-technologies/wave/actions/workflows/ci.yml/badge.svg)](https://github.com/choco-technologies/wave/actions/workflows/ci.yml)
+
 A PhoneUI client for a Simplinion Wave server. Browse and search your library,
 choose a configured Wave output, and control playback from the Now playing tab.
 
@@ -18,10 +20,8 @@ Include the package in the dmod-boot module list as `wave @screen 480x800`.
 External installation uses `/ext/bin/wave.dmfc`, `/ext/icons/wave.dmvi` and
 `/ext/views/wave/wave.dmv`. PhoneUI launches it with `--display <rent>`.
 
-The connected build requires a `dmhttp` package with `dmhttp_create_api` and
-the dmodOS TCP and DNS modules. For Elecrow, build `dmhttp` with
-`-DDMHTTP_WITH_TLS=OFF` and Wave with `-DWAVE_TLS=OFF`. Use a local manifest
-with `DMOD_DMM_URL` until these packages are published.
+The connected build gets `dmhttp` and the other network modules from the dmod
+registry. Set `DMOD_DMM_URL` to use a custom module manifest.
 
 On platforms with a supported `dmtls`, the default Wave build allows HTTPS.
 TLS needs the system UTC clock and the board's `dmcrypto` entropy source.

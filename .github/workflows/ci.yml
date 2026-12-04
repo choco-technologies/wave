@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+  build-and-test:
+    name: Build and Test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    container:
+      image: chocotechnologies/dmod:1.1
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build wave
+        run: |
+          mkdir -p build
+          cd build
+          cmake .. -DDMOD_MODE=DMOD_MODULE
+          cmake --build .
+
+      - name: Verify module files
+        run: |
+          echo "Checking for module files..."
+          ls -lh build/dmf/
+          test -f build/dmf/wave.dmf
+          test -f build/dmf/wave_version.txt
+          test -f build/dmf/test_wave.dmf
+          test -f build/packages/wave/icon.dmvi
+          test -f build/packages/wave/views/480x800/wave.dmv
+          echo "Module files present"
+
+      - name: Run Wave tests
+        run: ctest --test-dir build --output-on-failure --no-tests=error
