@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- The same icon for a 1-bit e-paper: black bars only, no tile (thick enough for 48x48 and 24x24) -->
+  <g stroke="#000000" stroke-width="8" stroke-linecap="round">
+    <line x1="10" y1="27" x2="10" y2="37"/>
+    <line x1="21" y1="17" x2="21" y2="47"/>
+    <line x1="32" y1="8" x2="32" y2="56"/>
+    <line x1="43" y1="19" x2="43" y2="45"/>
+    <line x1="54" y1="27" x2="54" y2="37"/>
+  </g>
+</svg>

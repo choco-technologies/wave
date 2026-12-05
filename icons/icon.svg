@@ -1,7 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
-  <rect x="1" y="1" width="70" height="70" rx="18" fill="#162b39"/>
-  <rect x="7" y="7" width="58" height="58" rx="14" fill="#22505b"/>
-  <path d="M13 38h9l5-12 8 24 8-29 6 17h10" fill="none" stroke="#92f3d9"
-        stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M22 56h28" fill="none" stroke="#5b9da7" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- wave: the icon of the application in the launcher - a sound wave (five bars of an equalizer) on a tile -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7a59"/>
+      <stop offset="1" stop-color="#c2185b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-width="6" stroke-linecap="round">
+    <line x1="14" y1="27" x2="14" y2="37"/>
+    <line x1="23" y1="19" x2="23" y2="45"/>
+    <line x1="32" y1="12" x2="32" y2="52"/>
+    <line x1="41" y1="21" x2="41" y2="43"/>
+    <line x1="50" y1="28" x2="50" y2="36"/>
+  </g>
 </svg>
