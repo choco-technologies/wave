@@ -16,7 +16,8 @@ cmake -S . -B build -DDMOD_TOOLS_NAME=arch/xtensa/esp32s3 -DDMOD_USE_RELDYN=ON -
 cmake --build build --target wave
 ```
 
-Include the package in the dmod-boot module list as `wave @screen 480x800`.
+Include the package in the dmod-boot module list as `wave @screen 480x800` (the Elecrow) or `wave @screen 800x1280` (an
+800x1280 portrait screen, e.g. the 8" ESP32-P4 board).
 External installation uses `/ext/bin/wave.dmfc`, `/ext/icons/wave.dmvi` and
 `/ext/views/wave/wave.dmv`. PhoneUI launches it with `--display <rent>`.
 
