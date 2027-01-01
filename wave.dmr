@@ -15,8 +15,11 @@ dmd=./${module}.dmd => ${destination}/${module}.dmd [origin=${dmf_dir}/${module}
 version=./${module}_version.txt => ${destination}/${module}_version.txt [origin=${dmf_dir}/${module}_version.txt]
 
 # === The views (converted from views/ by dmod at build time) and the icon of the launcher ===
-views=./views => ${views_dir} [origin=${views_dir}]
+views=./views/480x800 => ${views_dir} [screen=480x800] [default=true] [origin=${views_dir}/480x800]
+views=./views/800x1280 => ${views_dir} [screen=800x1280] [origin=${views_dir}/800x1280]
 icon=./icon.dmvi => ${icons_dir}/${module}.dmvi [origin=${icons_dir}/${module}.dmvi]
+icon=./icon-800x1280.dmvi => ${icons_dir}/${module}.dmvi [screen=800x1280] [origin=${icons_dir}/800x1280/${module}.dmvi]
+icon=./icon-small-800x1280.dmvi => ${icons_dir}/${module}.dmvi [variant=small] [screen=800x1280] [origin=${icons_dir}/800x1280/${module}.dmvi]
 
 # === Documentation ===
 # Module documentation in markdown format for dmf-man tool

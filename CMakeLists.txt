@@ -66,7 +66,9 @@ set(DMOD_DMR_PATH           ${CMAKE_CURRENT_SOURCE_DIR}/wave.dmr)
 # List of MAL interfaces implemented by this module (leave empty if none)
 set(DMOD_MAL_IMPLS          )
 
-set(WAVE_SCREENS "480x800" CACHE STRING "Screen variants to package")
+# 480x800: the rent of phoneui on the Elecrow (480 x 700), 800x1280: the one of an 800x1280 screen (800 x 1120, e.g. the 8" ESP32-P4
+# board - made of the 480x800 page by scripts/scale_view.py)
+set(WAVE_SCREENS "480x800;800x1280" CACHE STRING "Screen variants to package")
 option(WAVE_NETWORK "Connect Wave to a server over dmodOS TCP" ON)
 option(WAVE_TLS "Enable HTTPS server connections" ON)
 set(DMOD_ASSETS_PATHS       ${CMAKE_CURRENT_SOURCE_DIR}/views)
